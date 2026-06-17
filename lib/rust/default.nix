@@ -40,10 +40,7 @@ let
   mkCraneLib = pkgs: rustToolchain: (crane.mkLib pkgs).overrideToolchain rustToolchain;
 
   mkAttrs = import ./mkAttrs.nix inputs;
-  mkChecks = import ./mkChecks.nix inputs;
   mkFlake = import ./mkFlake.nix inputs;
-  mkOverlay = import ./mkOverlay.nix inputs;
-  mkPackages = import ./mkPackages.nix inputs;
 
   # extract package name from parsed Cargo.toml
   pnameFromCargoToml =
@@ -87,11 +84,8 @@ in
     defaultRustupToolchain
     mkAttrs
     mkCargoFlags
-    mkChecks
     mkCraneLib
     mkFlake
-    mkOverlay
-    mkPackages
     pnameFromCargoToml
     withFenixToolchain
     withRustOverlayToolchain
