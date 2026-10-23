@@ -63,9 +63,7 @@ let
         t = tail parts;
         regex = "^${globRegex h}$";
       in
-      if h == "**" then
-        unglob prefix t ++ concatMap (name: unglob "${prefix}/${name}" parts) (subdirs prefix)
-      else if match ".*[*?[].*" h != null then
+      if match ".*[*?[].*" h != null then
         concatMap (name: unglob "${prefix}/${name}" t) (
           filter (name: match regex name != null) (subdirs prefix)
         )
@@ -90,6 +88,11 @@ let
   isExcluded =
     dir:
     !any (member: isUnder member dir) memberPaths && any (exclude: isUnder exclude dir) excludePaths;
+
+  withDeps = concatMap (
+    f: [ f ] ++ optional (match "[^/?]+/.+" f != null) (head (splitString "/" f))
+  );
+  buildFeatures = concatMap (f: filter (s: isString s && s != "") (split "[ ,]+" f)) build'.features;
 
   depPaths =
     dir: deps:
@@ -166,9 +169,6 @@ let
     { key, cargoToml }:
     let
       name = cargoToml.package.name;
-      withDeps = concatMap (
-        f: [ f ] ++ optional (match "[^/?]+/.+" f != null) (head (splitString "/" f))
-      );
       features = catAttrs "key" (genericClosure {
         startSet = map (key: { inherit key; }) (
           withDeps (
@@ -183,7 +183,7 @@ let
                 [ (last m) ]
               else
                 optional (!elem (head m) selectedNames) f
-            ) build'.features
+            ) buildFeatures
             ++ optional (!build'.noDefaultFeatures) "default"
           )
         );
@@ -216,7 +216,7 @@ let
         );
       edition =
         if cargoToml.package.edition.workspace or false then
-          rootCargoToml.workspace.package.edition or "2015"
+          workspace.package.edition or "2015"
         else
           cargoToml.package.edition or "2015";
       auto' = optionals (cargoToml.package.autobins or (edition != "2015" || !(cargoToml ? bin))) (
