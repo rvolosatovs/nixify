@@ -33,6 +33,26 @@ let
       ) [ ] (splitString "/" p)
     );
 
+  isDir = p: pathExists "${p}/.";
+  subdirs =
+    dir: optionals (isDir dir) (filter (name: isDir "${dir}/${name}") (attrNames (readDir dir)));
+
+  globRegex =
+    part:
+    concatMapStrings (
+      s:
+      if isString s then
+        escapeRegex s
+      else if head s == "*" then
+        ".*"
+      else if head s == "?" then
+        "."
+      else if hasPrefix "[!" (head s) then
+        "[^${removePrefix "[!" (head s)}"
+      else
+        head s
+    ) (split "(\\*|\\?|\\[[^]]+])" part);
+
   unglob =
     prefix: parts:
     if parts == [ ] then
@@ -41,15 +61,13 @@ let
       let
         h = head parts;
         t = tail parts;
-        regex = "^${concatMapStringsSep ".*" escapeRegex (splitString "*" h)}$";
+        regex = "^${globRegex h}$";
       in
-      if hasInfix "*" h then
+      if h == "**" then
+        unglob prefix t ++ concatMap (name: unglob "${prefix}/${name}" parts) (subdirs prefix)
+      else if match ".*[*?[].*" h != null then
         concatMap (name: unglob "${prefix}/${name}" t) (
-          optionals (pathIsDirectory prefix) (
-            filter (name: match regex name != null && pathIsDirectory "${prefix}/${name}") (
-              attrNames (readDir prefix)
-            )
-          )
+          filter (name: match regex name != null) (subdirs prefix)
         )
       else
         unglob "${prefix}/${h}" t;
@@ -67,10 +85,11 @@ let
       concatMap (glob: unglob (optionalString (!(hasPrefix "/" glob)) root) (splitString "/" glob)) globs
     );
 
+  memberPaths = map (absolute root) workspace.members or [ ];
+  excludePaths = map (absolute root) workspace.exclude or [ ];
   isExcluded =
     dir:
-    !any (member: isUnder (absolute root member) dir) workspace.members or [ ]
-    && any (exclude: isUnder (absolute root exclude) dir) workspace.exclude or [ ];
+    !any (member: isUnder member dir) memberPaths && any (exclude: isUnder exclude dir) excludePaths;
 
   depPaths =
     dir: deps:
@@ -90,8 +109,10 @@ let
       attrs:
       concatMap (kind: depPaths dir attrs.${kind} or { }) [
         "build-dependencies"
+        "build_dependencies"
         "dependencies"
         "dev-dependencies"
+        "dev_dependencies"
       ]
     ) ([ cargoToml ] ++ attrValues cargoToml.target or { });
 
@@ -109,28 +130,21 @@ let
     cargoToml = rootCargoToml;
   };
 
-  rootOnly =
-    rootCargoToml ? package && !build'.workspace && !packagesSelected && !(workspace ? default-members);
-
-  crates =
-    if rootOnly then
-      [ rootCrate ]
-    else
-      genericClosure {
-        startSet = [
-          rootCrate
-        ]
-        ++ map (key: {
-          inherit key;
-          cargoToml = readCargoToml key;
-        }) (filter isMember (expand workspace.members or [ ]));
-        operator =
-          { key, cargoToml }:
-          map (dir: {
-            key = dir;
-            cargoToml = readCargoToml dir;
-          }) (filter follow (pathDeps key cargoToml));
-      };
+  crates = genericClosure {
+    startSet = [
+      rootCrate
+    ]
+    ++ map (key: {
+      inherit key;
+      cargoToml = readCargoToml key;
+    }) (filter isMember (expand workspace.members or [ ]));
+    operator =
+      { key, cargoToml }:
+      map (dir: {
+        key = dir;
+        cargoToml = readCargoToml dir;
+      }) (filter follow (pathDeps key cargoToml));
+  };
 
   includeCrate =
     { key, cargoToml }:
@@ -145,6 +159,8 @@ let
       else
         !(rootCargoToml ? package) || key == root
     );
+  selected = filter includeCrate crates;
+  selectedNames = map (crate: crate.cargoToml.package.name) selected;
 
   crateBins' =
     { key, cargoToml }:
@@ -156,7 +172,19 @@ let
       features = catAttrs "key" (genericClosure {
         startSet = map (key: { inherit key; }) (
           withDeps (
-            map (removePrefix "${name}/") build'.features ++ optional (!build'.noDefaultFeatures) "default"
+            concatMap (
+              f:
+              let
+                m = match "([^/]+)/(.+)" f;
+              in
+              if m == null then
+                [ f ]
+              else if head m == name then
+                [ (last m) ]
+              else
+                optional (!elem (head m) selectedNames) f
+            ) build'.features
+            ++ optional (!build'.noDefaultFeatures) "default"
           )
         );
         operator = { key }: map (key: { inherit key; }) (withDeps cargoToml.features.${key} or [ ]);
@@ -174,7 +202,7 @@ let
           inherit name;
           path = "src/main.rs";
         }
-        ++ optionals (pathIsDirectory binDir) (
+        ++ optionals (isDir binDir) (
           mapAttrsToList
             (file: type: {
               name = removeSuffix ".rs" file;
@@ -205,7 +233,4 @@ let
         ;
     } catAttrs "name" (auto' ++ filter enabled explicit);
 in
-if build'.bins != [ ] then
-  build'.bins
-else
-  unique (concatMap crateBins' (filter includeCrate crates))
+if build'.bins != [ ] then build'.bins else unique (concatMap crateBins' selected)
