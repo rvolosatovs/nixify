@@ -54,7 +54,7 @@ let
     nixify = self;
   };
 in
-genAttrs [ aarch64-darwin aarch64-linux x86_64-darwin x86_64-linux ] (
+genAttrs [ aarch64-darwin aarch64-linux x86_64-linux ] (
   system:
   assert flakes.rust.complex.checks.${system} ? doctest;
   assert flakes.rust.complex.packages.${system} ? default;

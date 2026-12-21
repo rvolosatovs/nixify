@@ -91,7 +91,12 @@ else if target == s390x-unknown-linux-gnu then
 else if target == s390x-unknown-linux-musl then
   pkgs.pkgsCross.s390x
 else if target == x86_64-apple-darwin then
-  pkgs.pkgsCross.x86_64-darwin
+  {
+    stdenv = {
+      inherit (pkgs.stdenv) buildPlatform;
+      hostPlatform = pkgs.lib.systems.elaborate "x86_64-darwin";
+    };
+  }
 else if target == x86_64-apple-ios then
   pkgs.pkgsCross.iphone64-simulator
 else if target == x86_64-pc-windows-gnu then
