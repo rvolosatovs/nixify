@@ -30,26 +30,26 @@ Simple, yet extensible, batteries-included Nix flake bootstrapping library for r
 
 ### Cross-compilation
 
-|                                      | `aarch64-darwin` | `aarch64-linux` | `x86_64-darwin` | `x86_64-linux` |
-|:------------------------------------:|:----------------:|:---------------:|:---------------:|:--------------:|
-|      **`aarch64-apple-darwin`**      |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-|    **`aarch64-unknown-linux-gnu`**   |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-|   **`aarch64-unknown-linux-musl`**   |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-|      **`aarch64-linux-android`**     |         ❌        |        ❌        |        ❌        |        ✔️       |
-| **`arm-unknown-linux-gnueabihf`**    |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-| **`arm-unknown-linux-musleabihf`**   |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-| **`armv7-unknown-linux-gnueabihf`**  |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-| **`armv7-unknown-linux-musleabihf`** |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-| **`powerpc64le-unknown-linux-gnu`**  |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-| **`riscv64gc-unknown-linux-gnu`**    |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-| **`s390x-unknown-linux-gnu`**        |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-|     **`wasm32-unknown-unknown`**     |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-|         **`wasm32-wasip1`**          |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-|         **`wasm32-wasip2`**          |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-|       **`x86_64-apple-darwin`**      |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-|      **`x86_64-pc-windows-gnu`**     |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-|    **`x86_64-unknown-linux-gnu`**    |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
-|    **`x86_64-unknown-linux-musl`**   |         ✔️        |        ✔️        |        ✔️        |        ✔️       |
+|                                      | `aarch64-darwin` | `aarch64-linux` | `x86_64-linux` |
+|:------------------------------------:|:----------------:|:---------------:|:--------------:|
+|      **`aarch64-apple-darwin`**      |         ✔️        |        ✔️        |        ✔️       |
+|    **`aarch64-unknown-linux-gnu`**   |         ✔️        |        ✔️        |        ✔️       |
+|   **`aarch64-unknown-linux-musl`**   |         ✔️        |        ✔️        |        ✔️       |
+|      **`aarch64-linux-android`**     |         ❌        |        ❌        |        ✔️       |
+| **`arm-unknown-linux-gnueabihf`**    |         ✔️        |        ✔️        |        ✔️       |
+| **`arm-unknown-linux-musleabihf`**   |         ✔️        |        ✔️        |        ✔️       |
+| **`armv7-unknown-linux-gnueabihf`**  |         ✔️        |        ✔️        |        ✔️       |
+| **`armv7-unknown-linux-musleabihf`** |         ✔️        |        ✔️        |        ✔️       |
+| **`powerpc64le-unknown-linux-gnu`**  |         ✔️        |        ✔️        |        ✔️       |
+| **`riscv64gc-unknown-linux-gnu`**    |         ✔️        |        ✔️        |        ✔️       |
+| **`s390x-unknown-linux-gnu`**        |         ✔️        |        ✔️        |        ✔️       |
+|     **`wasm32-unknown-unknown`**     |         ✔️        |        ✔️        |        ✔️       |
+|         **`wasm32-wasip1`**          |         ✔️        |        ✔️        |        ✔️       |
+|         **`wasm32-wasip2`**          |         ✔️        |        ✔️        |        ✔️       |
+|       **`x86_64-apple-darwin`**      |         ✔️        |        ✔️        |        ✔️       |
+|      **`x86_64-pc-windows-gnu`**     |         ✔️        |        ✔️        |        ✔️       |
+|    **`x86_64-unknown-linux-gnu`**    |         ✔️        |        ✔️        |        ✔️       |
+|    **`x86_64-unknown-linux-musl`**   |         ✔️        |        ✔️        |        ✔️       |
 
 Additional targets (e.g. `aarch64-apple-ios`, `mips*`, `powerpc*-musl`, `riscv64gc-unknown-linux-musl`, `s390x-unknown-linux-musl`) are wired through `lib/rust/defaultPkgsFor.nix` and `lib/rust/default.nix`'s `targets` attrset, but are not exercised in CI.
 
@@ -137,10 +137,6 @@ Produces the following outputs (per system):
 │   │   ├───default: app
 │   │   ├───rust-hello: app
 │   │   └───rust-hello-debug: app
-│   ├───x86_64-darwin
-│   │   ├───default: app
-│   │   ├───rust-hello: app
-│   │   └───rust-hello-debug: app
 │   └───x86_64-linux
 │       ├───default: app
 │       ├───rust-hello: app
@@ -158,12 +154,6 @@ Produces the following outputs (per system):
 │   │   ├───doc: CI test
 │   │   ├───fmt: CI test
 │   │   └───nextest: CI test
-│   ├───x86_64-darwin
-│   │   ├───audit: CI test
-│   │   ├───clippy: CI test
-│   │   ├───doc: CI test
-│   │   ├───fmt: CI test
-│   │   └───nextest: CI test
 │   └───x86_64-linux
 │       ├───audit: CI test
 │       ├───clippy: CI test
@@ -175,14 +165,11 @@ Produces the following outputs (per system):
 │   │   └───default: development environment
 │   ├───aarch64-linux
 │   │   └───default: development environment
-│   ├───x86_64-darwin
-│   │   └───default: development environment
 │   └───x86_64-linux
 │       └───default: development environment
 ├───formatter
 │   ├───aarch64-darwin: formatter
 │   ├───aarch64-linux: formatter
-│   ├───x86_64-darwin: formatter
 │   └───x86_64-linux: formatter
 ├───overlays
 │   ├───default: Nixpkgs overlay
@@ -367,182 +354,6 @@ Produces the following outputs (per system):
     │   ├───rust-hello-x86_64-unknown-linux-musl-oci-dir: package
     │   └───rust-hello-x86_64-unknown-linux-musl-oci-manifest: package
     ├───aarch64-linux
-    │   ├───default: package
-    │   ├───rust-hello: package
-    │   ├───rust-hello-aarch64-apple-darwin: package
-    │   ├───rust-hello-aarch64-apple-darwin-deps: package
-    │   ├───rust-hello-aarch64-apple-darwin-oci: package
-    │   ├───rust-hello-aarch64-apple-darwin-oci-dir: package
-    │   ├───rust-hello-aarch64-apple-darwin-oci-manifest: package
-    │   ├───rust-hello-aarch64-linux-android: package
-    │   ├───rust-hello-aarch64-linux-android-deps: package
-    │   ├───rust-hello-aarch64-linux-android-oci: package
-    │   ├───rust-hello-aarch64-linux-android-oci-dir: package
-    │   ├───rust-hello-aarch64-linux-android-oci-manifest: package
-    │   ├───rust-hello-aarch64-unknown-linux-gnu: package
-    │   ├───rust-hello-aarch64-unknown-linux-gnu-deps: package
-    │   ├───rust-hello-aarch64-unknown-linux-gnu-oci: package
-    │   ├───rust-hello-aarch64-unknown-linux-gnu-oci-dir: package
-    │   ├───rust-hello-aarch64-unknown-linux-gnu-oci-manifest: package
-    │   ├───rust-hello-aarch64-unknown-linux-musl: package
-    │   ├───rust-hello-aarch64-unknown-linux-musl-deps: package
-    │   ├───rust-hello-aarch64-unknown-linux-musl-oci: package
-    │   ├───rust-hello-aarch64-unknown-linux-musl-oci-dir: package
-    │   ├───rust-hello-aarch64-unknown-linux-musl-oci-manifest: package
-    │   ├───rust-hello-arm-unknown-linux-gnueabihf: package
-    │   ├───rust-hello-arm-unknown-linux-gnueabihf-deps: package
-    │   ├───rust-hello-arm-unknown-linux-gnueabihf-oci: package
-    │   ├───rust-hello-arm-unknown-linux-gnueabihf-oci-dir: package
-    │   ├───rust-hello-arm-unknown-linux-gnueabihf-oci-manifest: package
-    │   ├───rust-hello-arm-unknown-linux-musleabihf: package
-    │   ├───rust-hello-arm-unknown-linux-musleabihf-deps: package
-    │   ├───rust-hello-arm-unknown-linux-musleabihf-oci: package
-    │   ├───rust-hello-arm-unknown-linux-musleabihf-oci-dir: package
-    │   ├───rust-hello-arm-unknown-linux-musleabihf-oci-manifest: package
-    │   ├───rust-hello-armv7-unknown-linux-gnueabihf: package
-    │   ├───rust-hello-armv7-unknown-linux-gnueabihf-deps: package
-    │   ├───rust-hello-armv7-unknown-linux-gnueabihf-oci: package
-    │   ├───rust-hello-armv7-unknown-linux-gnueabihf-oci-dir: package
-    │   ├───rust-hello-armv7-unknown-linux-gnueabihf-oci-manifest: package
-    │   ├───rust-hello-armv7-unknown-linux-musleabihf: package
-    │   ├───rust-hello-armv7-unknown-linux-musleabihf-deps: package
-    │   ├───rust-hello-armv7-unknown-linux-musleabihf-oci: package
-    │   ├───rust-hello-armv7-unknown-linux-musleabihf-oci-dir: package
-    │   ├───rust-hello-armv7-unknown-linux-musleabihf-oci-manifest: package
-    │   ├───rust-hello-debug: package
-    │   ├───rust-hello-debug-aarch64-apple-darwin: package
-    │   ├───rust-hello-debug-aarch64-apple-darwin-deps: package
-    │   ├───rust-hello-debug-aarch64-apple-darwin-oci: package
-    │   ├───rust-hello-debug-aarch64-apple-darwin-oci-dir: package
-    │   ├───rust-hello-debug-aarch64-apple-darwin-oci-manifest: package
-    │   ├───rust-hello-debug-aarch64-linux-android: package
-    │   ├───rust-hello-debug-aarch64-linux-android-deps: package
-    │   ├───rust-hello-debug-aarch64-linux-android-oci: package
-    │   ├───rust-hello-debug-aarch64-linux-android-oci-dir: package
-    │   ├───rust-hello-debug-aarch64-linux-android-oci-manifest: package
-    │   ├───rust-hello-debug-aarch64-unknown-linux-gnu: package
-    │   ├───rust-hello-debug-aarch64-unknown-linux-gnu-deps: package
-    │   ├───rust-hello-debug-aarch64-unknown-linux-gnu-oci: package
-    │   ├───rust-hello-debug-aarch64-unknown-linux-gnu-oci-dir: package
-    │   ├───rust-hello-debug-aarch64-unknown-linux-gnu-oci-manifest: package
-    │   ├───rust-hello-debug-aarch64-unknown-linux-musl: package
-    │   ├───rust-hello-debug-aarch64-unknown-linux-musl-deps: package
-    │   ├───rust-hello-debug-aarch64-unknown-linux-musl-oci: package
-    │   ├───rust-hello-debug-aarch64-unknown-linux-musl-oci-dir: package
-    │   ├───rust-hello-debug-aarch64-unknown-linux-musl-oci-manifest: package
-    │   ├───rust-hello-debug-arm-unknown-linux-gnueabihf: package
-    │   ├───rust-hello-debug-arm-unknown-linux-gnueabihf-deps: package
-    │   ├───rust-hello-debug-arm-unknown-linux-gnueabihf-oci: package
-    │   ├───rust-hello-debug-arm-unknown-linux-gnueabihf-oci-dir: package
-    │   ├───rust-hello-debug-arm-unknown-linux-gnueabihf-oci-manifest: package
-    │   ├───rust-hello-debug-arm-unknown-linux-musleabihf: package
-    │   ├───rust-hello-debug-arm-unknown-linux-musleabihf-deps: package
-    │   ├───rust-hello-debug-arm-unknown-linux-musleabihf-oci: package
-    │   ├───rust-hello-debug-arm-unknown-linux-musleabihf-oci-dir: package
-    │   ├───rust-hello-debug-arm-unknown-linux-musleabihf-oci-manifest: package
-    │   ├───rust-hello-debug-armv7-unknown-linux-gnueabihf: package
-    │   ├───rust-hello-debug-armv7-unknown-linux-gnueabihf-deps: package
-    │   ├───rust-hello-debug-armv7-unknown-linux-gnueabihf-oci: package
-    │   ├───rust-hello-debug-armv7-unknown-linux-gnueabihf-oci-dir: package
-    │   ├───rust-hello-debug-armv7-unknown-linux-gnueabihf-oci-manifest: package
-    │   ├───rust-hello-debug-armv7-unknown-linux-musleabihf: package
-    │   ├───rust-hello-debug-armv7-unknown-linux-musleabihf-deps: package
-    │   ├───rust-hello-debug-armv7-unknown-linux-musleabihf-oci: package
-    │   ├───rust-hello-debug-armv7-unknown-linux-musleabihf-oci-dir: package
-    │   ├───rust-hello-debug-armv7-unknown-linux-musleabihf-oci-manifest: package
-    │   ├───rust-hello-debug-powerpc64le-unknown-linux-gnu: package
-    │   ├───rust-hello-debug-powerpc64le-unknown-linux-gnu-deps: package
-    │   ├───rust-hello-debug-powerpc64le-unknown-linux-gnu-oci: package
-    │   ├───rust-hello-debug-powerpc64le-unknown-linux-gnu-oci-dir: package
-    │   ├───rust-hello-debug-powerpc64le-unknown-linux-gnu-oci-manifest: package
-    │   ├───rust-hello-debug-riscv64gc-unknown-linux-gnu: package
-    │   ├───rust-hello-debug-riscv64gc-unknown-linux-gnu-deps: package
-    │   ├───rust-hello-debug-riscv64gc-unknown-linux-gnu-oci: package
-    │   ├───rust-hello-debug-riscv64gc-unknown-linux-gnu-oci-dir: package
-    │   ├───rust-hello-debug-riscv64gc-unknown-linux-gnu-oci-manifest: package
-    │   ├───rust-hello-debug-s390x-unknown-linux-gnu: package
-    │   ├───rust-hello-debug-s390x-unknown-linux-gnu-deps: package
-    │   ├───rust-hello-debug-s390x-unknown-linux-gnu-oci: package
-    │   ├───rust-hello-debug-s390x-unknown-linux-gnu-oci-dir: package
-    │   ├───rust-hello-debug-s390x-unknown-linux-gnu-oci-manifest: package
-    │   ├───rust-hello-debug-wasm32-unknown-unknown: package
-    │   ├───rust-hello-debug-wasm32-unknown-unknown-deps: package
-    │   ├───rust-hello-debug-wasm32-unknown-unknown-oci: package
-    │   ├───rust-hello-debug-wasm32-unknown-unknown-oci-dir: package
-    │   ├───rust-hello-debug-wasm32-unknown-unknown-oci-manifest: package
-    │   ├───rust-hello-debug-wasm32-wasip2: package
-    │   ├───rust-hello-debug-wasm32-wasip2-deps: package
-    │   ├───rust-hello-debug-wasm32-wasip2-oci: package
-    │   ├───rust-hello-debug-wasm32-wasip2-oci-dir: package
-    │   ├───rust-hello-debug-wasm32-wasip2-oci-manifest: package
-    │   ├───rust-hello-debug-x86_64-apple-darwin: package
-    │   ├───rust-hello-debug-x86_64-apple-darwin-deps: package
-    │   ├───rust-hello-debug-x86_64-apple-darwin-oci: package
-    │   ├───rust-hello-debug-x86_64-apple-darwin-oci-dir: package
-    │   ├───rust-hello-debug-x86_64-apple-darwin-oci-manifest: package
-    │   ├───rust-hello-debug-x86_64-pc-windows-gnu: package
-    │   ├───rust-hello-debug-x86_64-pc-windows-gnu-deps: package
-    │   ├───rust-hello-debug-x86_64-pc-windows-gnu-oci: package
-    │   ├───rust-hello-debug-x86_64-pc-windows-gnu-oci-dir: package
-    │   ├───rust-hello-debug-x86_64-pc-windows-gnu-oci-manifest: package
-    │   ├───rust-hello-debug-x86_64-unknown-linux-gnu: package
-    │   ├───rust-hello-debug-x86_64-unknown-linux-gnu-deps: package
-    │   ├───rust-hello-debug-x86_64-unknown-linux-gnu-oci: package
-    │   ├───rust-hello-debug-x86_64-unknown-linux-gnu-oci-dir: package
-    │   ├───rust-hello-debug-x86_64-unknown-linux-gnu-oci-manifest: package
-    │   ├───rust-hello-debug-x86_64-unknown-linux-musl: package
-    │   ├───rust-hello-debug-x86_64-unknown-linux-musl-deps: package
-    │   ├───rust-hello-debug-x86_64-unknown-linux-musl-oci: package
-    │   ├───rust-hello-debug-x86_64-unknown-linux-musl-oci-dir: package
-    │   ├───rust-hello-debug-x86_64-unknown-linux-musl-oci-manifest: package
-    │   ├───rust-hello-oci: package
-    │   ├───rust-hello-oci-dir: package
-    │   ├───rust-hello-powerpc64le-unknown-linux-gnu: package
-    │   ├───rust-hello-powerpc64le-unknown-linux-gnu-deps: package
-    │   ├───rust-hello-powerpc64le-unknown-linux-gnu-oci: package
-    │   ├───rust-hello-powerpc64le-unknown-linux-gnu-oci-dir: package
-    │   ├───rust-hello-powerpc64le-unknown-linux-gnu-oci-manifest: package
-    │   ├───rust-hello-riscv64gc-unknown-linux-gnu: package
-    │   ├───rust-hello-riscv64gc-unknown-linux-gnu-deps: package
-    │   ├───rust-hello-riscv64gc-unknown-linux-gnu-oci: package
-    │   ├───rust-hello-riscv64gc-unknown-linux-gnu-oci-dir: package
-    │   ├───rust-hello-riscv64gc-unknown-linux-gnu-oci-manifest: package
-    │   ├───rust-hello-s390x-unknown-linux-gnu: package
-    │   ├───rust-hello-s390x-unknown-linux-gnu-deps: package
-    │   ├───rust-hello-s390x-unknown-linux-gnu-oci: package
-    │   ├───rust-hello-s390x-unknown-linux-gnu-oci-dir: package
-    │   ├───rust-hello-s390x-unknown-linux-gnu-oci-manifest: package
-    │   ├───rust-hello-wasm32-unknown-unknown: package
-    │   ├───rust-hello-wasm32-unknown-unknown-deps: package
-    │   ├───rust-hello-wasm32-unknown-unknown-oci: package
-    │   ├───rust-hello-wasm32-unknown-unknown-oci-dir: package
-    │   ├───rust-hello-wasm32-unknown-unknown-oci-manifest: package
-    │   ├───rust-hello-wasm32-wasip2: package
-    │   ├───rust-hello-wasm32-wasip2-deps: package
-    │   ├───rust-hello-wasm32-wasip2-oci: package
-    │   ├───rust-hello-wasm32-wasip2-oci-dir: package
-    │   ├───rust-hello-wasm32-wasip2-oci-manifest: package
-    │   ├───rust-hello-x86_64-apple-darwin: package
-    │   ├───rust-hello-x86_64-apple-darwin-deps: package
-    │   ├───rust-hello-x86_64-apple-darwin-oci: package
-    │   ├───rust-hello-x86_64-apple-darwin-oci-dir: package
-    │   ├───rust-hello-x86_64-apple-darwin-oci-manifest: package
-    │   ├───rust-hello-x86_64-pc-windows-gnu: package
-    │   ├───rust-hello-x86_64-pc-windows-gnu-deps: package
-    │   ├───rust-hello-x86_64-pc-windows-gnu-oci: package
-    │   ├───rust-hello-x86_64-pc-windows-gnu-oci-dir: package
-    │   ├───rust-hello-x86_64-pc-windows-gnu-oci-manifest: package
-    │   ├───rust-hello-x86_64-unknown-linux-gnu: package
-    │   ├───rust-hello-x86_64-unknown-linux-gnu-deps: package
-    │   ├───rust-hello-x86_64-unknown-linux-gnu-oci: package
-    │   ├───rust-hello-x86_64-unknown-linux-gnu-oci-dir: package
-    │   ├───rust-hello-x86_64-unknown-linux-gnu-oci-manifest: package
-    │   ├───rust-hello-x86_64-unknown-linux-musl: package
-    │   ├───rust-hello-x86_64-unknown-linux-musl-deps: package
-    │   ├───rust-hello-x86_64-unknown-linux-musl-oci: package
-    │   ├───rust-hello-x86_64-unknown-linux-musl-oci-dir: package
-    │   └───rust-hello-x86_64-unknown-linux-musl-oci-manifest: package
-    ├───x86_64-darwin
     │   ├───default: package
     │   ├───rust-hello: package
     │   ├───rust-hello-aarch64-apple-darwin: package
