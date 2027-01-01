@@ -73,8 +73,8 @@ In-tree, exercised by `nix flake check`:
 External:
 
 - https://github.com/bytecodealliance/wit-deps/blob/main/flake.nix
-- https://github.com/profianinc/drawbridge/blob/main/flake.nix
-- https://github.com/profianinc/steward/blob/main/flake.nix
+- https://github.com/enarx/drawbridge/blob/main/flake.nix
+- https://github.com/enarx/steward/blob/main/flake.nix
 
 A flake definition at `examples/rust-hello/flake.nix`:
 ```nix
